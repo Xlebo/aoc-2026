@@ -1,25 +1,29 @@
 package day02
 
-import getOrFetchInputData
-import getTestInput
+import getOrFetchInputDataAsString
+import getTestInputAsString
 
 fun main() {
-//    fun part1(input: List<String>): Int {
-//        return 0
-//    }
+    val sequence = "roygbv"
 
-//    fun part2(input: List<String>): Int {
-//        return 0
-//    }
+    fun part1(input: String): Int = ("r$input").zipWithNext()
+        .fold(0) { acc, pair ->
+            acc + ((sequence.indexOf(pair.second) - sequence.indexOf(pair.first)).mod(6)).let { if (it == 0) 6 else it }
+        }
 
-//    val testInput = getTestInput(2, "example")
-//    val test1 = part1(testInput)
-//    check(test1 == 0) { "Got $test1" }
+    fun part2(input: String): Int = part1(
+        input.toList().sortedByDescending { sequence.indexOf(it).let { number -> if (number == 0) 6 else number } }
+            .joinToString("")
+    )
 
-//    val test2 = part2(testInput)
-//    check(test2 == 0) { "Got $test2" }
+    val testInput = getTestInputAsString(2, "example")
+    val test1 = part1(testInput)
+    check(test1 == 16) { "Got $test1" }
 
-//    val input = getOrFetchInputData(2)
-//    println(part1(input))
-//    println(part2(input))
+    val test2 = part2("rybryb")
+    check(test2 == 32) { "Got $test2" }
+
+    val input = getOrFetchInputDataAsString(2)
+    println(part1(input))
+    println(part2(input))
 }
